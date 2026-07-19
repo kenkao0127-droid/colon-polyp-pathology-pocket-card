@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>大腸息肉病理報告｜10秒判斷＋追蹤建議</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --green-border: #a7f3d0;
+    --yellow: #d97706;
+    --yellow-bg: #fffbeb;
+    --yellow-border: #fcd34d;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --blue-border: #bfdbfe;
+    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at top left, #dbeafe 0, transparent 28%),
+      radial-gradient(circle at top right, #d1fae5 0, transparent 24%),
+      var(--bg);
+    line-height: 1.55;
+    padding: 28px 16px 48px;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #0f766e, #1d4ed8);
+    color: white;
+    border-radius: 24px;
+    padding: 28px 28px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.9;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 800;
+  }
+
+  .subtitle {
+    margin: 0;
+    opacity: 0.95;
+    font-size: 15px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  @media (min-width: 860px) {
+    .two-col { grid-template-columns: 1.1fr 0.9fr; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .step:last-child { border-bottom: 0; padding-bottom: 0; }
+  .step:first-of-type { padding-top: 0; }
+
+  .badge {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: white;
+    background: var(--blue);
+    font-size: 14px;
+  }
+
+  .step strong { display: block; margin-bottom: 2px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  .lights {
+    display: grid;
+    gap: 10px;
+  }
+
+  .light {
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    border: 1px solid;
+  }
+
+  .light.green { background: var(--green-bg); border-color: var(--green-border); }
+  .light.yellow { background: var(--yellow-bg); border-color: var(--yellow-border); }
+  .light.red { background: var(--red-bg); border-color: var(--red-border); }
+
+  .light h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .green .dot { background: var(--green); }
+  .yellow .dot { background: var(--yellow); }
+  .red .dot { background: var(--red); }
+
+  .light ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+  }
+
+  .light li { margin: 3px 0; }
+
+  .keywords {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  @media (min-width: 700px) {
+    .keywords { grid-template-columns: 1fr 1fr; }
+  }
+
+  .kw {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    background: #fafafa;
+    font-size: 14px;
+  }
+
+  .kw code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    color: #0f172a;
+    background: #eef2ff;
+    border-radius: 8px;
+    padding: 3px 6px;
+    display: inline-block;
+  }
+
+  .kw span { color: var(--muted); }
+
+  .note {
+    background: var(--blue-bg);
+    border: 1px solid var(--blue-border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .note strong { color: var(--blue); }
+
+  .footer {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: center;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+  }
+
+  .action {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .green .action { color: var(--green); }
+  .yellow .action { color: #b45309; }
+  .red .action { color: var(--red); }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  @media (min-width: 700px) {
+    .mini-grid.four { grid-template-columns: repeat(2, 1fr); }
+    .mini-grid.two { grid-template-columns: 1fr 1fr; }
+  }
+
+  .time-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    background: #fafafa;
+  }
+
+  .time-card .when {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .time-card.green .when { color: var(--green); }
+  .time-card.yellow .when { color: #b45309; }
+  .time-card.red .when { color: var(--red); }
+  .time-card.blue .when { color: var(--blue); }
+
+  .time-card .label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .time-card ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  .time-card li { margin: 2px 0; }
+
+  table.simple {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  table.simple th,
+  table.simple td {
+    border: 1px solid var(--line);
+    padding: 10px 10px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  table.simple th {
+    background: #f8fafc;
+    font-size: 13px;
+  }
+
+  table.simple tr:nth-child(even) td {
+    background: #fcfcfd;
+  }
+
+  .tag {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tag.green { background: var(--green-bg); color: var(--green); }
+  .tag.yellow { background: var(--yellow-bg); color: #b45309; }
+  .tag.red { background: var(--red-bg); color: var(--red); }
+  .tag.blue { background: var(--blue-bg); color: var(--blue); }
+
+  .say {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .warn-box {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: #9a3412;
+  }
+
+  .formula {
+    display: grid;
+    gap: 8px;
+  }
+
+  .formula-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 10px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 12px;
+    background: #fff;
+    font-size: 14px;
+  }
+
+  .formula-item strong {
+    font-size: 18px;
+    color: var(--blue);
+  }
+
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .hero, .card {
+      box-shadow: none;
+      break-inside: avoid;
+    }
+    .hero {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Non-GI Pocket Card</div>
+      <h1>大腸息肉病理報告<br />10 秒判斷 ＋ 追蹤建議</h1>
+      <p class="subtitle">給非腸胃科醫師：先看風險燈號，再告訴病人多久後要再做大腸鏡。</p>
+      <div class="pill-row">
+        <div class="pill">先找關鍵字</div>
+        <div class="pill">再分綠／黃／紅</div>
+        <div class="pill">最後給追蹤間隔</div>
+      </div>
+    </header>
+
+    <div class="grid two-col">
+      <section class="card">
+        <h2>⏱️ 10 秒流程</h2>
+        <div class="step">
+          <div class="badge">1</div>
+          <div>
+            <strong>先找有沒有這幾個字</strong>
+            <p>adenocarcinoma / high-grade / villous / SSL / TSA / adenoma / hyperplastic</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="badge">2</div>
+          <div>
+            <strong>立刻分燈號</strong>
+            <p>綠＝多半安心；黃＝癌前，要追蹤；紅＝高風險或已是癌</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="badge">3</div>
+          <div>
+            <strong>再看「加分項」有沒有升級風險</strong>
+            <p>≥10 mm、多顆、切除不乾淨、high-grade、SSL with dysplasia</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="badge">4</div>
+          <div>
+            <strong>決定你的動作</strong>
+            <p>綠：例行追蹤｜黃：排程複查｜紅：盡快聯絡腸胃科</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🚦 風險燈號</h2>
+        <div class="lights">
+          <div class="light green">
+            <h3><span class="dot"></span>綠燈｜通常安心</h3>
+            <ul>
+              <li>Hyperplastic polyp（增生性息肉）</li>
+              <li>Inflammatory polyp（發炎性息肉）</li>
+              <li>No dysplasia（無異型增生）</li>
+            </ul>
+            <div class="action">動作：切掉即可，多半例行追蹤</div>
+          </div>
+
+          <div class="light yellow">
+            <h3><span class="dot"></span>黃燈｜癌前病變</h3>
+            <ul>
+              <li>Adenoma（腺瘤）：tubular / tubulovillous / villous</li>
+              <li>Low-grade dysplasia</li>
+              <li>SSL without dysplasia</li>
+              <li>TSA</li>
+            </ul>
+            <div class="action">動作：確認已切除乾淨，安排定期大腸鏡</div>
+          </div>
+
+          <div class="light red">
+            <h3><span class="dot"></span>紅燈｜高風險／癌症</h3>
+            <ul>
+              <li>High-grade dysplasia（優先紅燈）</li>
+              <li>SSL with dysplasia</li>
+              <li>≥10 mm、多顆高風險息肉</li>
+              <li>Villous / tubulovillous（美國常當高風險；歐洲不一定單靠它升級）</li>
+              <li>Adenocarcinoma（腺癌）</li>
+            </ul>
+            <div class="action">動作：盡快找腸胃科，不要只當普通息肉</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>🔤 報告關鍵字對照</h2>
+      <div class="keywords">
+        <div class="kw">
+          <div><code>Hyperplastic</code></div>
+          <span>🟢 良性增生性息肉</span>
+        </div>
+        <div class="kw">
+          <div><code>Adenoma</code></div>
+          <span>🟡 癌前病變（一定有 dysplasia）</span>
+        </div>
+        <div class="kw">
+          <div><code>Tubular adenoma</code></div>
+          <span>🟡 最常見，風險相對較低</span>
+        </div>
+        <div class="kw">
+          <div><code>Tubulovillous / Villous</code></div>
+          <span>🟡⬆ 絨毛越多，風險越高</span>
+        </div>
+        <div class="kw">
+          <div><code>Low-grade dysplasia</code></div>
+          <span>🟡 有點壞，仍是癌前</span>
+        </div>
+        <div class="kw">
+          <div><code>High-grade dysplasia</code></div>
+          <span>🔴 很壞，差一步是癌</span>
+        </div>
+        <div class="kw">
+          <div><code>SSL / SSA / SSP</code></div>
+          <span>🟡 無柄鋸齒狀病變，要追蹤</span>
+        </div>
+        <div class="kw">
+          <div><code>SSL with dysplasia</code></div>
+          <span>🔴 高風險鋸齒狀病變</span>
+        </div>
+        <div class="kw">
+          <div><code>TSA</code></div>
+          <span>🟡／🔴 傳統鋸齒狀腺瘤</span>
+        </div>
+        <div class="kw">
+          <div><code>Adenocarcinoma</code></div>
+          <span>🔴 已是大腸癌</span>
+        </div>
+        <div class="kw">
+          <div><code>≥10 mm / multiple</code></div>
+          <span>風險升級，追蹤更密</span>
+        </div>
+        <div class="kw">
+          <div><code>Margins involved / incomplete</code></div>
+          <span>可能沒切乾淨，要再處理</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>🧠 只要背這 6 句</h2>
+      <div class="note">
+        <ol style="margin:0; padding-left:18px;">
+          <li><strong>Polyp</strong> 只是「長出來的東西」，不是最後診斷。</li>
+          <li><strong>Hyperplastic</strong> 多半安心；<strong>Adenoma</strong> 就是癌前。</li>
+          <li><strong>Dysplasia</strong> 分 low / high 兩級：有點壞 / 很壞。</li>
+          <li><strong>Adenoma 一定有 dysplasia</strong>；SSL 則可有可無。</li>
+          <li><strong>SSL / TSA</strong> 就算沒寫 high-grade，也不是普通良性息肉。</li>
+          <li>看到 <strong>high-grade、SSL with dysplasia、cancer</strong>，就當紅燈。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>📌 臨床一秒決策</h2>
+      <div class="lights">
+        <div class="light green">
+          <h3><span class="dot"></span>可以先安心說明</h3>
+          <ul>
+            <li>「這是良性增生性息肉，不是癌。」</li>
+            <li>「目前不需要為這個結果緊張。」</li>
+          </ul>
+        </div>
+        <div class="light yellow">
+          <h3><span class="dot"></span>要清楚交代追蹤</h3>
+          <ul>
+            <li>「這是癌前病變，現在還不是癌。」</li>
+            <li>「重點是已經切除，以及之後按時做大腸鏡。」</li>
+          </ul>
+        </div>
+        <div class="light red">
+          <h3><span class="dot"></span>不要自己拖</h3>
+          <ul>
+            <li>「報告風險較高，需要腸胃科盡快確認下一步。」</li>
+            <li>若已是 adenocarcinoma：安排分期與治療 consultation。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>📅 切除後追蹤建議（簡單版）</h2>
+      <p style="margin:0 0 12px; color:var(--muted); font-size:14px;">
+        前提：大腸鏡品質好、息肉已切乾淨。實務上可先用美國 USMSTF 2020 較好講、也較保守。
+      </p>
+
+      <div class="formula" style="margin-bottom:14px;">
+        <div class="formula-item">
+          <strong>7–10 年</strong>
+          <div>小而少、低風險</div>
+        </div>
+        <div class="formula-item">
+          <strong>3–5 年</strong>
+          <div>顆數多一點</div>
+        </div>
+        <div class="formula-item">
+          <strong>3 年</strong>
+          <div>大／絨毛／高度異型／高風險鋸齒狀</div>
+        </div>
+        <div class="formula-item">
+          <strong>6 個月</strong>
+          <div>大息肉分片切除，先確認有無殘留</div>
+        </div>
+      </div>
+
+      <div class="mini-grid four" style="margin-bottom:14px;">
+        <div class="time-card green">
+          <div class="when">約 10 年</div>
+          <div class="label">🟢 幾乎像正常人</div>
+          <ul>
+            <li>這次沒息肉</li>
+            <li>直腸／乙狀結腸小增生性息肉</li>
+          </ul>
+        </div>
+        <div class="time-card green">
+          <div class="when">7–10 年</div>
+          <div class="label">🟢 低風險腺瘤</div>
+          <ul>
+            <li>1–2 顆 tubular adenoma</li>
+            <li>都 &lt;10 mm、low-grade</li>
+          </ul>
+        </div>
+        <div class="time-card yellow">
+          <div class="when">5–10 年</div>
+          <div class="label">🟡 小顆 SSL</div>
+          <ul>
+            <li>1–2 顆 SSL &lt;10 mm</li>
+            <li>沒有 dysplasia</li>
+          </ul>
+        </div>
+        <div class="time-card yellow">
+          <div class="when">3–5 年</div>
+          <div class="label">🟡 中風險</div>
+          <ul>
+            <li>3–4 顆小腺瘤</li>
+            <li>3–4 顆小 SSL</li>
+          </ul>
+        </div>
+        <div class="time-card red">
+          <div class="when">3 年</div>
+          <div class="label">🔴 高風險</div>
+          <ul>
+            <li>≥10 mm</li>
+            <li>villous / high-grade</li>
+            <li>SSL with dysplasia、TSA</li>
+            <li>5–10 顆腺瘤</li>
+          </ul>
+        </div>
+        <div class="time-card blue">
+          <div class="when">約 6 個月</div>
+          <div class="label">🔵 先看有無殘留</div>
+          <ul>
+            <li>大息肉（常 ≥20 mm）</li>
+            <li>分片切除 piecemeal</li>
+          </ul>
+        </div>
+        <div class="time-card blue">
+          <div class="when">約 1 年</div>
+          <div class="label">🔵 很多顆</div>
+          <ul>
+            <li>單次 &gt;10 顆腺瘤</li>
+            <li>考慮遺傳評估</li>
+          </ul>
+        </div>
+        <div class="time-card red">
+          <div class="when">立刻專科</div>
+          <div class="label">🔴 不是普通追蹤</div>
+          <ul>
+            <li>Adenocarcinoma</li>
+            <li>惡性息肉／切緣有疑慮</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="warn-box" style="margin-bottom:14px;">
+        <strong>先別急著套表：</strong>
+        清腸不好、檢查不完整、可能沒切乾淨、家族性大腸癌／息肉症、IBD、已是癌 → 回腸胃科個別化。
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="simple">
+          <thead>
+            <tr>
+              <th>病理結果</th>
+              <th>下次大腸鏡</th>
+              <th>跟病人怎麼說</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>正常，沒息肉</td>
+              <td><span class="tag green">10 年</span></td>
+              <td class="say">「這次很乾淨，可依一般篩檢間隔。」</td>
+            </tr>
+            <tr>
+              <td>小增生性息肉（多在直腸／乙狀結腸）</td>
+              <td><span class="tag green">約 10 年</span></td>
+              <td class="say">「良性增生，不是癌前病變。」</td>
+            </tr>
+            <tr>
+              <td>1–2 顆 tubular adenoma，&lt;10 mm，low-grade</td>
+              <td><span class="tag green">7–10 年</span></td>
+              <td class="say">「小小癌前息肉，已切除，風險不高。」</td>
+            </tr>
+            <tr>
+              <td>1–2 顆 SSL，&lt;10 mm，無 dysplasia</td>
+              <td><span class="tag yellow">5–10 年</span></td>
+              <td class="say">「鋸齒狀癌前病變，小顆且已切，可較長間隔。」</td>
+            </tr>
+            <tr>
+              <td>3–4 顆小腺瘤／小 SSL</td>
+              <td><span class="tag yellow">3–5 年</span></td>
+              <td class="say">「顆數偏多，之後要比較積極追蹤。」</td>
+            </tr>
+            <tr>
+              <td>任何腺瘤 ≥10 mm</td>
+              <td><span class="tag red">3 年</span></td>
+              <td class="say">「比較大的癌前息肉，3 年後複查。」</td>
+            </tr>
+            <tr>
+              <td>Villous / tubulovillous adenoma</td>
+              <td><span class="tag red">3 年</span></td>
+              <td class="say">「結構風險較高，建議 3 年追蹤。」</td>
+            </tr>
+            <tr>
+              <td>Adenoma with high-grade dysplasia</td>
+              <td><span class="tag red">3 年</span></td>
+              <td class="say">「細胞較嚴重，但還不是浸潤癌；已切除後 3 年複查。」</td>
+            </tr>
+            <tr>
+              <td>5–10 顆腺瘤</td>
+              <td><span class="tag red">3 年</span></td>
+              <td class="say">「這次顆數多，代表腸道容易長息肉。」</td>
+            </tr>
+            <tr>
+              <td>SSL ≥10 mm、SSL with dysplasia、TSA</td>
+              <td><span class="tag red">3 年</span></td>
+              <td class="say">「高風險鋸齒狀病變，務必按時複查。」</td>
+            </tr>
+            <tr>
+              <td>大息肉分片切除（piecemeal，常 ≥20 mm）</td>
+              <td><span class="tag blue">約 6 個月</span></td>
+              <td class="say">「不是等 3 年；先確認切除處有沒有殘留。」</td>
+            </tr>
+            <tr>
+              <td>單次 &gt;10 顆腺瘤</td>
+              <td><span class="tag blue">約 1 年</span></td>
+              <td class="say">「息肉很多，要較密追蹤，必要時查體質因素。」</td>
+            </tr>
+            <tr>
+              <td>Adenocarcinoma／惡性息肉</td>
+              <td><span class="tag red">立刻專科</span></td>
+              <td class="say">「這不是普通追蹤，要進一步治療規劃。」</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>⚖️ 兩個常問例子</h2>
+      <div class="mini-grid two">
+        <div class="time-card red">
+          <div class="when">3 年</div>
+          <div class="label">Tubular + high-grade</div>
+          <ul>
+            <li>細胞已經較嚴重</li>
+            <li>通常比 villous + low-grade 更差</li>
+            <li>已完整切除 → 仍建議 3 年追蹤</li>
+          </ul>
+        </div>
+        <div class="time-card red">
+          <div class="when">3 年</div>
+          <div class="label">Villous + low-grade</div>
+          <ul>
+            <li>外形結構風險較高</li>
+            <li>美國系統也當高風險</li>
+            <li>已完整切除 → 同樣常建議 3 年</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:12px 0 0; font-size:14px; color:var(--muted);">
+        <strong>重點：</strong>兩者追蹤間隔常常一樣都是 3 年；差在解釋語氣。HGD 強調「細胞較嚴重」，villous 強調「結構較危險」。
+      </p>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>🗣️ 門診 20 秒話術</h2>
+      <div class="lights">
+        <div class="light green">
+          <h3><span class="dot"></span>低風險</h3>
+          <ul>
+            <li>「這是小小的癌前息肉／良性息肉，已經切除。」</li>
+            <li>「目前不用緊張，大約 7 到 10 年再做大腸鏡就可以。」</li>
+            <li>「期間若有血便、大便變細、體重明顯下降，再提早回來。」</li>
+          </ul>
+        </div>
+        <div class="light yellow">
+          <h3><span class="dot"></span>高風險（≥1 cm／villous／HGD／SSL-D／TSA）</h3>
+          <ul>
+            <li>「這屬於高風險癌前息肉，現在還不是癌，而且已經切除。」</li>
+            <li>「但之後比較容易再長，建議 3 年後再做一次大腸鏡。」</li>
+            <li>「請把今天日期記下來，到期一定要回診，不要自己拖。」</li>
+          </ul>
+        </div>
+        <div class="light red">
+          <h3><span class="dot"></span>分片切除大息肉</h3>
+          <ul>
+            <li>「這顆比較大，是分次切除，短期內要先確認有沒有殘留。」</li>
+            <li>「所以不是等 3 年，而是大約半年內先再看一次切除部位。」</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:14px;">
+      <h2>🧠 追蹤超簡口訣</h2>
+      <div class="note">
+        <ol style="margin:0; padding-left:18px;">
+          <li><strong>小而少：7–10 年</strong></li>
+          <li><strong>多一點：3–5 年</strong></li>
+          <li><strong>大／絨毛／高度／鋸齒高風險：3 年</strong></li>
+          <li><strong>切不乾淨或分片大息肉：半年先看</strong></li>
+          <li><strong>很多顆或像癌：一年內／立刻專科</strong></li>
+          <li><strong>以最差的那顆決定間隔</strong>（有一顆 HGD，就不要用 7–10 年）</li>
+        </ol>
+      </div>
+      <p style="margin:12px 0 0; font-size:13.5px; color:var(--muted);">
+        歐洲 ESGE 更精簡：較看重 ≥10 mm、high-grade、≥5 顆；單獨 villous 不一定升級。台灣非腸胃科實務可先用本表（偏美國、較保守），再由腸胃科微調。
+      </p>
+    </section>
+
+    <p class="footer">
+      用途：非腸胃科快速判讀與追蹤輔助卡，不能取代病理正式報告與腸胃專科臨床判斷。<br />
+      核心口訣：增生免驚、腺瘤要追、絨毛小心、鋸齒別忘、高度危險。<br />
+      追蹤口訣：小而少 7–10 年；高風險 3 年；分片大息肉半年先看。
+    </p>
+  </div>
+</body>
+</html>
